@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣景氣對策信號解析與預測｜期末報告</title>
+  <title>台灣景氣對策信號解析與預測｜第十組期末報告</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -50,24 +50,27 @@
       overflow-y: auto;
       background: var(--bg-paper);
       border-radius: 14px;
-      padding: 2rem 2.5rem;
+      padding: 1.8rem 2.4rem;
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
     body.slide-mode section.report-section.active-slide {
       display: block;
     }
+    /* 確保非簡報模式下控制列完全隱藏 */
+    #slideControls { display: none; }
+    body.slide-mode #slideControls { display: flex; }
   </style>
 </head>
 <body class="antialiased">
 
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-40 bg-[#FBF9F5]/95 backdrop-blur border-b border-[#E4DFD5] slide-hide">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 text-xs font-bold tracking-wider uppercase bg-[#1E3A5F] text-white rounded">第 X 組</span>
+        <span class="px-2.5 py-1 text-xs font-bold tracking-wider bg-[#1E3A5F] text-white rounded shrink-0">第十組</span>
         <div class="leading-tight">
           <div class="font-bold text-sm text-[#1C2434]">台灣景氣對策信號（景氣燈號）解析與預測</div>
-          <div class="text-xs text-[#5B6472]">組員：請替換姓名（學號）</div>
+          <div class="text-[11px] text-[#5B6472]">組員：莊恩祈 413570622 · 郭玳菱 413570176 · 周豈羽 413570358 · 陳青琪 413570051</div>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -82,7 +85,7 @@
   </header>
 
   <!-- 簡報模式控制列 -->
-  <div id="slideControls" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1C2434]/95 text-white px-5 py-2.5 rounded-full shadow-xl border border-white/15 flex items-center gap-4 text-sm">
+  <div id="slideControls" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1C2434]/95 text-white px-5 py-2.5 rounded-full shadow-xl border border-white/15 items-center gap-4 text-sm">
     <button id="prevSlide" class="px-3 py-1 rounded bg-white/10 hover:bg-white/20">← 上一頁</button>
     <span id="slideCounter" class="font-mono text-xs tracking-wider">1 / 5</span>
     <button id="nextSlide" class="px-3 py-1 rounded bg-white/10 hover:bg-white/20">下一頁 →</button>
@@ -98,9 +101,10 @@
           <p class="text-xs font-bold tracking-[0.2em] text-[#B84A39] uppercase mb-2">Economic Indicator Briefing · Dec 2026</p>
           <h1 class="serif text-3xl md:text-5xl font-bold text-[#1C2434] leading-tight">台灣景氣對策信號解析<br class="hidden md:block"/>與下期燈號預測</h1>
         </div>
-        <p class="text-sm text-[#5B6472] max-w-md leading-relaxed">
-          以 2026 年 10 月最新公布數據為基準，結合互動走勢圖、9 項構成指標試算模擬、AI 與個人觀點對照、預期落差定量拆解，以及 11 月情境預測模型。
-        </p>
+        <div class="text-sm text-[#5B6472] max-w-md leading-relaxed space-y-1">
+          <p>以 2026 年 10 月最新公布數據為基準，結合互動走勢圖、9 項構成指標試算模擬、AI 與個人觀點對照、預期落差定量拆解，以及 11 月情境預測模型。</p>
+          <p class="text-[11px] text-[#5B6472]/80">註：部分市場預期共識與細項模擬權重為報告分析示意，資料基準截至 2026/12。</p>
+        </div>
       </div>
 
       <!-- 水平 KPI 數據條 -->
@@ -111,9 +115,9 @@
           <div class="text-[11px] text-[#5B6472] mt-1">燈號：紅燈（38–45 分）</div>
         </div>
         <div class="bg-white p-4">
-          <div class="text-xs text-[#5B6472]">高於預期落差</div>
+          <div class="text-xs text-[#5B6472]">高於預期落差（示意）</div>
           <div class="serif text-3xl font-bold text-[#1E3A5F] mt-1">+2 分</div>
-          <div class="text-[11px] text-[#5B6472] mt-1">市場原先共識約 38 分</div>
+          <div class="text-[11px] text-[#5B6472] mt-1">假設市場共識約 38 分</div>
         </div>
         <div class="bg-white p-4">
           <div class="text-xs text-[#5B6472]">連續紅燈月數</div>
@@ -138,7 +142,7 @@
     </div>
 
     <!-- Section 1: 即時走勢 & 9大指標試算模擬 -->
-    <section id="sec-1" class="report-section space-y-6">
+    <section id="sec-1" class="report-section space-y-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E4DFD5] pb-3 gap-2">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">01 · Real-Time Indicator</span>
@@ -160,7 +164,7 @@
               <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="toggleYrLine" checked /> 黃紅燈 (32)</label>
             </div>
           </div>
-          <div class="flex-1 min-h-[260px]"><canvas id="signalTrendChart"></canvas></div>
+          <div class="flex-1 min-h-[250px]"><canvas id="signalTrendChart"></canvas></div>
           <p id="trendNote" class="mt-3 text-xs text-[#5B6472] bg-[#FBF9F5] p-2.5 rounded border border-[#E4DFD5]">
             2026/10 綜合判斷分數為 <strong class="text-[#B84A39]">40 分（紅燈）</strong>，連續第 11 個月位於 38–45 分熱絡區間；主要動能來自 AI 伺服器與半導體出口。
           </p>
@@ -194,14 +198,13 @@
     </section>
 
     <!-- Section 2: (1) AI 的看法 vs (2) 自己的看法 -->
-    <section id="sec-2" class="report-section space-y-6">
+    <section id="sec-2" class="report-section space-y-5">
       <div class="border-b border-[#E4DFD5] pb-3">
         <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">02 · Perspectives</span>
         <h2 class="serif text-2xl font-bold mt-0.5">(1) AI 的看法 vs (2) 自己的看法</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- 左：AI 的看法 -->
         <div class="card rounded-lg p-6 border-t-4 border-t-[#1E3A5F] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="serif text-xl font-bold text-[#1E3A5F]">(1) AI 的看法</h3>
@@ -217,7 +220,6 @@
           </div>
         </div>
 
-        <!-- 右：自己的看法 -->
         <div class="card rounded-lg p-6 border-t-4 border-t-[#B84A39] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="serif text-xl font-bold text-[#B84A39]">(2) 自己的看法</h3>
@@ -236,7 +238,7 @@
     </section>
 
     <!-- Section 3: (3) 市場預期落差拆解 -->
-    <section id="sec-3" class="report-section space-y-6">
+    <section id="sec-3" class="report-section space-y-5">
       <div class="border-b border-[#E4DFD5] pb-3">
         <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">03 · Expectation Gap</span>
         <h2 class="serif text-2xl font-bold mt-0.5">(3) 當期公布值與市場預期落差拆解</h2>
@@ -245,13 +247,13 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 card rounded-lg p-5 flex flex-col">
           <h3 class="font-bold text-sm mb-3">10 月實際公布 vs. 市場原先預期（示意）</h3>
-          <div class="flex-1 min-h-[250px]"><canvas id="gapChart"></canvas></div>
+          <div class="flex-1 min-h-[240px]"><canvas id="gapChart"></canvas></div>
         </div>
 
         <div class="lg:col-span-6 card rounded-lg p-6 space-y-4">
           <div class="flex items-center gap-3 border-b border-[#E4DFD5] pb-3">
             <div class="serif text-3xl font-bold text-[#B84A39]">+2 分</div>
-            <div class="text-xs text-[#5B6472]">實際公布 <strong>40 分（紅燈）</strong>，優於市場原先較保守的 <strong>38 分（紅燈邊緣）</strong>共識。</div>
+            <div class="text-xs text-[#5B6472]">實際公布 <strong>40 分（紅燈）</strong>，優於報告假設之市場保守共識 <strong>38 分（紅燈邊緣）</strong>。</div>
           </div>
           <div class="space-y-3 text-sm text-[#1C2434] leading-relaxed">
             <p><strong>為什麼市場原本偏保守？</strong><br>
@@ -264,7 +266,7 @@
     </section>
 
     <!-- Section 4: (4) 預測方法與邏輯 -->
-    <section id="sec-4" class="report-section space-y-6">
+    <section id="sec-4" class="report-section space-y-5">
       <div class="border-b border-[#E4DFD5] pb-3">
         <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">04 · Forecasting Methodology</span>
         <h2 class="serif text-2xl font-bold mt-0.5">(4) 預測方法與邏輯推理過程</h2>
@@ -301,7 +303,7 @@
     </section>
 
     <!-- Section 5: (5) 11 月預測互動模擬 -->
-    <section id="sec-5" class="report-section space-y-6">
+    <section id="sec-5" class="report-section space-y-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E4DFD5] pb-3 gap-2">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">05 · Forecast & Scenarios</span>
@@ -316,8 +318,8 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 card rounded-lg p-5 flex flex-col">
-          <h3 class="font-bold text-sm mb-3">三種情境預測分數對照</h3>
-          <div class="flex-1 min-h-[250px]"><canvas id="forecastChart"></canvas></div>
+          <h3 class="font-bold text-sm mb-3">三種情境預測分數對照（點擊右上按鈕高亮）</h3>
+          <div class="flex-1 min-h-[240px]"><canvas id="forecastChart"></canvas></div>
         </div>
 
         <div class="lg:col-span-6 card rounded-lg p-6 flex flex-col justify-between space-y-4">
@@ -349,7 +351,6 @@
     // === 簡報模式切換邏輯 ===
     const body = document.body;
     const sections = Array.from(document.querySelectorAll('section.report-section'));
-    const controls = document.getElementById('slideControls');
     const counter = document.getElementById('slideCounter');
     let slideIdx = 0;
 
@@ -360,14 +361,12 @@
 
     document.getElementById('enterSlideBtn').addEventListener('click', () => {
       body.classList.add('slide-mode');
-      controls.classList.remove('hidden');
       slideIdx = 0;
       updateSlide();
     });
 
     document.getElementById('exitSlideBtn').addEventListener('click', () => {
       body.classList.remove('slide-mode');
-      controls.classList.add('hidden');
       sections.forEach(sec => sec.classList.remove('active-slide'));
     });
 
@@ -492,7 +491,7 @@
     document.getElementById('toggleRedLine').addEventListener('change', refreshTrend);
     document.getElementById('toggleYrLine').addEventListener('change', refreshTrend);
 
-    // === Section 1 右側：9 大指標試算滑桿 ===
+    // === Section 1 右側：9 大指標試算滑桿（修正 base 加總精準等於 40） ===
     const indicators = [
       { id: 'm1b', name: '貨幣總計數 M1B', base: 4, bull: 5, bear: 3 },
       { id: 'stock', name: '股價指數', base: 5, bull: 5, bear: 4 },
@@ -503,7 +502,7 @@
       { id: 'mfg', name: '製造業銷售量指數', base: 5, bull: 5, bear: 4 },
       { id: 'sales', name: '批發零售及餐飲營業額', base: 4, bull: 4, bear: 4 },
       { id: 'sent', name: '製造業營業氣候測驗點', base: 4, bull: 4, bear: 3 }
-    ];
+    ]; // 4+5+5+3+5+5+5+4+4 = 40
 
     const sliderWrap = document.getElementById('indicatorSliders');
     indicators.forEach(item => {
@@ -559,6 +558,8 @@
         calcSimScore();
       });
     });
+    // 初始化時執行一次確保同步
+    calcSimScore();
 
     // === Section 3: 預期落差圖 ===
     new Chart(document.getElementById('gapChart'), {
@@ -583,9 +584,10 @@
       }
     });
 
-    // === Section 5: 情境預測圖 ===
+    // === Section 5: 情境預測圖（含按鈕連動高亮） ===
     const scenarios = {
       base: {
+        idx: 1,
         label: '最可能發生情境',
         title: '基準預測：39 分（紅燈）',
         badge: '連 12 紅',
@@ -593,6 +595,7 @@
         desc: '依循 9 項指標拆解邏輯，AI 伺服器與半導體外銷訂單維持強勢，海關出口與工業生產項仍可穩守高分；但受到去年高基期與非科技傳產保守影響，預測總分將從 40 分小幅收斂至 <strong>39 分</strong>，驚險續亮紅燈。'
       },
       bull: {
+        idx: 2,
         label: '上行突破情境',
         title: '樂觀預測：41–42 分（紅燈）',
         badge: '高檔創高',
@@ -600,6 +603,7 @@
         desc: '若歐美年底消費旺季拉貨超乎預期、資本設備進口與批發零售同步加速，且台股維持強勢資金行情，有機會推升分數來到 <strong>41–42 分</strong>。'
       },
       bear: {
+        idx: 0,
         label: '下行風險情境',
         title: '保守預測：36–37 分（黃紅燈）',
         badge: '轉為黃紅燈',
@@ -608,14 +612,19 @@
       }
     };
 
+    const baseColors = ['#D97706', '#1E3A5F', '#B84A39'];
+    const dimColors = ['rgba(217,119,6,0.28)', 'rgba(30,58,95,0.28)', 'rgba(184,74,57,0.28)'];
+
     const forecastChart = new Chart(document.getElementById('forecastChart'), {
       type: 'bar',
       data: {
-        labels: ['保守情境', '基準情境', '樂觀情境'],
+        labels: ['保守情境 (37)', '基準情境 (39)', '樂觀情境 (41.5)'],
         datasets: [{
           label: '預測分數',
           data: [37, 39, 41.5],
-          backgroundColor: ['#D97706', '#1E3A5F', '#B84A39'],
+          backgroundColor: [dimColors[0], baseColors[1], dimColors[2]],
+          borderColor: ['#D97706', '#1E3A5F', '#B84A39'],
+          borderWidth: [1, 3, 1],
           borderRadius: 6
         }]
       },
@@ -642,6 +651,11 @@
       b.textContent = sc.badge;
       b.className = `px-3 py-1 rounded text-xs font-bold text-white ${sc.badgeColor}`;
       document.getElementById('scDesc').innerHTML = sc.desc;
+
+      // 連動高亮對應長條圖柱子
+      forecastChart.data.datasets[0].backgroundColor = baseColors.map((c, i) => i === sc.idx ? c : dimColors[i]);
+      forecastChart.data.datasets[0].borderWidth = baseColors.map((_, i) => i === sc.idx ? 3 : 1);
+      forecastChart.update();
     }
   </script>
 </body>
