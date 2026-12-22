@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣景氣對策信號：期末成果發表</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --red: #ef4444;
+      --yellow-red: #f97316;
+      --green: #22c55e;
+      --yellow-blue: #38bdf8;
+      --blue: #3b82f6;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #020617;
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: min(96vw, calc(90vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(239, 68, 68, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.12), transparent 38%),
+        var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 4.5% 5.5% 7%;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: clamp(11px, 1.1vw, 15px);
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .dot-red {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .slide-header {
+      margin-bottom: 1.5%;
+    }
+
+    .slide-num {
+      font-size: clamp(11px, 1vw, 14px);
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(24px, 3.6vw, 52px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(18px, 2.3vw, 34px);
+      line-height: 1.25;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: clamp(13px, 1.35vw, 20px);
+      color: var(--muted);
+      margin-top: 0.7rem;
+      line-height: 1.5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.2%;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-2-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2%;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2%;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(12px, 1.8vw, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 0;
+    }
+
+    .card h3 {
+      font-size: clamp(14px, 1.35vw, 20px);
+      margin-bottom: 0.6rem;
+      color: #f8fafc;
+    }
+
+    .card p, .card li {
+      font-size: clamp(12px, 1.1vw, 16px);
+      color: #cbd5e1;
+      line-height: 1.58;
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6%;
+      margin-top: auto;
+    }
+
+    .kpi {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(10px, 1.3vw, 18px);
+    }
+
+    .kpi .label {
+      font-size: clamp(10px, 0.95vw, 13px);
+      color: var(--muted);
+    }
+
+    .kpi .val {
+      font-size: clamp(18px, 2.2vw, 32px);
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 140px;
+      width: 100%;
+    }
+
+    .light-strip {
+      display: flex;
+      gap: 10px;
+      margin-top: 1.2rem;
+    }
+
+    .light-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: clamp(11px, 1vw, 14px);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 0.8rem;
+    }
+
+    .sc-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      font-size: clamp(11px, 1vw, 14px);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sc-btn.active {
+      background: var(--accent);
+      color: #020617;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Navigation bar */
+    .nav-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(2, 6, 23, 0.68);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--yellow-red), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #475569;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-btns button {
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .nav-btns button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- Slide 0: Cover -->
+    <section class="slide active">
+      <div style="margin:auto 0;">
+        <div class="badge"><span class="dot-red"></span>期末成果發表 ｜ 台灣景氣對策信號</div>
+        <h1>連 11 紅背後的預期落差<br>與 2026 年 11 月景氣燈號預測</h1>
+        <p class="subtitle">
+          從 AI 觀點拆解、自身經濟解讀到預測模型實作<br>
+          資料來源：國發會景氣對策信號（資料截至 2026/12）｜比例 16:9
+        </p>
+        <div class="light-strip">
+          <span class="light-pill" style="color:#ef4444;border-color:rgba(239,68,68,.5)">紅燈 38–45</span>
+          <span class="light-pill" style="color:#f97316;">黃紅燈 32–37</span>
+          <span class="light-pill" style="color:#22c55e;">綠燈 23–31</span>
+          <span class="light-pill" style="color:#38bdf8;">黃藍燈 17–22</span>
+          <span class="light-pill" style="color:#3b82f6;">藍燈 9–16</span>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="label">最新公布（2026/10）</div>
+          <div class="val" style="color:var(--red)">40 分（紅燈）</div>
+        </div>
+        <div class="kpi">
+          <div class="label">紅燈連續月數</div>
+          <div class="val">11 個月</div>
+        </div>
+        <div class="kpi">
+          <div class="label">下期預測目標</div>
+          <div class="val" style="color:var(--accent)">2026/11 燈號</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 1: AI View -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-num">01 / 當期即時資訊分析（AI 的看法）</div>
+        <h2>AI 如何解讀台灣景氣連續亮紅燈？</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🤖 核心動能歸因</h3>
+          <ul>
+            <li><strong>AI 與高效能運算：</strong>帶動半導體、伺服器與相關資通訊出口大幅成長。</li>
+            <li><strong>外銷與海關出口：</strong>連續多月維持高基期上的強勁表現，支撐景氣分數。</li>
+            <li><strong>資本設備進口：</strong>科技廠擴產投資持續推升設備與零組件需求。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📊 指標結構判讀</h3>
+          <ul>
+            <li>股價指數、工業生產指數、海關出口值多數維持高分區間。</li>
+            <li>批發、零售及餐飲業營業額受惠內需與科技業獎金外溢效應。</li>
+            <li>AI 模型判斷短期景氣仍具高檔鈍化與慣性延續特徵。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>⚠️ AI 觀點的可能盲點</h3>
+          <ul>
+            <li>較依賴總體歷史相關性，對<strong>產業 K 型分化</strong>著墨不足。</li>
+            <li>對民生體感（通膨、外食、房租壓力）與非科技傳產降溫較不敏感。</li>
+            <li>可能低估高基期效應與外部政策變數的突然反轉。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Own View -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-num">02 / 當期即時資訊分析（自己的看法）</div>
+        <h2>紅燈高檔下的結構温差：科技熱、體感冷</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>近 7 個月景氣分數走勢（示意）</h3>
+          <div class="chart-wrap">
+            <canvas id="scoreChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>我們的獨立觀點</h3>
+          <ul>
+            <li><strong>數據強勢不等於全面繁榮：</strong>紅燈主要被 AI 供應鏈拉高，傳統產業與中小企業復甦力道明顯較弱。</li>
+            <li><strong>基期效應漸增：</strong>已連續 11 個月位於高檔區間，邊際再往上突破的空間有限，反而要留意「高檔震盪」。</li>
+            <li><strong>政策與利率風險：</strong>通膨升溫與升息預期會影響消費信心與資金評價面，是後續燈號轉折的關鍵變數。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Expectation Gap -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-num">03 / 預期落差檢驗</div>
+        <h2>實際公布 vs. 市場預期：落差從何而來？</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>預期與實際對照（概念示意）</h3>
+          <div class="chart-wrap">
+            <canvas id="gapChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>落差原因拆解</h3>
+          <ul>
+            <li><strong>原先預期較保守：</strong>市場擔心高基期與全球景氣放緩，原預估分數可能向 37–38 分（紅燈邊緣或黃紅燈）靠攏。</li>
+            <li><strong>實際結果較預期強：</strong>10 月仍維持 40 分高檔紅燈，顯示 AI 伺服器拉貨潮與年底旺季備貨優於預期。</li>
+            <li><strong>結論：</strong>科技出口動能持續抵銷了非科技與消費端保守的拖累，形成「優於預期但溫差擴大」的結果。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Forecasting Method -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-num">04 / 下一期預測方法與邏輯</div>
+        <h2>預測方式：9 項構成項目拆解 + 領先指標修正</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Step 1｜盤點 9 項指標</h3>
+          <p>景氣對策信號由貨幣、股價、工業生產、出口、機械進口、銷售額等 9 項指標加總（滿分 45 分），我們將各項先以當期趨勢給定基準分數。</p>
+        </div>
+        <div class="card">
+          <h3>Step 2｜納入領先訊號</h3>
+          <p>搭配 <strong>外銷訂單年增率、台股加權指數月平均、製造業營業氣候測驗點</strong> 作為修正因子，判斷各分項分數升降 1 分的機率。</p>
+        </div>
+        <div class="card">
+          <h3>Step 3｜設定三情境區間</h3>
+          <p>考量統計公布時間差與高基期波動，採用「基準 / 樂觀 / 保守」三情境區間預測，取代單一數字猜測，提升決策參考價值。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Forecast Result -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-num">05 / 2026 年 11 月預測結果</div>
+        <h2>下期預測：高檔紅燈續航，但需留意邊緣回落</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>三種情境分數比較</h3>
+          <div class="btn-group">
+            <button class="sc-btn active" onclick="setScenario('base', this)">基準情境</button>
+            <button class="sc-btn" onclick="setScenario('bull', this)">樂觀情境</button>
+            <button class="sc-btn" onclick="setScenario('bear', this)">保守情境</button>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="forecastChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3 id="scTitle">基準情境：39–40 分（紅燈）</h3>
+          <p id="scDesc" style="margin-bottom:0.8rem;">
+            AI 伺服器與半導體出口維持強勁，支撐工業生產與海關出口項保持高分；但高基期效應與部分非科技產業保守，預期分數維持在 39–40 分高檔震盪，連續第 12 個月亮出紅燈。
+          </p>
+          <ul>
+            <li><strong>關鍵觀察 1：</strong>外銷訂單與海關出口年增幅是否維持雙位數。</li>
+            <li><strong>關鍵觀察 2：</strong>台股月均量與股價指數能否守穩高檔區間。</li>
+            <li><strong>關鍵觀察 3：</strong>零售餐飲營業額在年底檔期的實際表現。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <div class="nav-bar">
+      <div class="progress" id="progressBar"></div>
+      <div class="dots" id="dots"></div>
+      <div class="nav-btns">
+        <span id="pageLabel">1 / 6</span>
+        <button onclick="prevSlide()">← 上一頁</button>
+        <button onclick="nextSlide()">下一頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    const progressBar = document.getElementById('progressBar');
+    const pageLabel = document.getElementById('pageLabel');
+    let current = 0;
+
+    slides.forEach((_, idx) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (idx === 0 ? ' active' : '');
+      d.onclick = () => goTo(idx);
+      dotsContainer.appendChild(d);
+    });
+
+    function goTo(idx) {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+      progressBar.style.width = ((current + 1) / slides.length) * 100 + '%';
+      pageLabel.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function nextSlide() { goTo(current + 1); }
+    function prevSlide() { goTo(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    goTo(0);
+
+    // Chart 1: 2026 Apr-Oct Score Trend (illustrative)
+    new Chart(document.getElementById('scoreChart'), {
+      type: 'line',
+      data: {
+        labels: ['4月', '5月', '6月', '7月', '8月', '9月', '10月'],
+        datasets: [
+          {
+            label: '景氣對策信號分數',
+            data: [38, 39, 39, 40, 41, 40, 40],
+            borderColor: '#ef4444',
+            backgroundColor: 'rgba(239, 68, 68, 0.16)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5,
+            pointBackgroundColor: '#ef4444'
+          },
+          {
+            label: '紅燈門檻 (38 分)',
+            data: [38, 38, 38, 38, 38, 38, 38],
+            borderColor: '#f97316',
+            borderDash: [6, 6],
+            pointRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1' } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
+          y: { min: 34, max: 44, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } }
+        }
+      }
+    });
+
+    // Chart 2: Expectation Gap
+    new Chart(document.getElementById('gapChart'), {
+      type: 'bar',
+      data: {
+        labels: ['市場原先預期', '實際公布 (10月)', '預期差 (Surprise)'],
+        datasets: [{
+          label: '分數',
+          data: [38, 40, 2],
+          backgroundColor: ['#64748b', '#ef4444', '#38bdf8'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#cbd5e1' }, grid: { display: false } },
+          y: { min: 0, max: 45, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } }
+        }
+      }
+    });
+
+    // Chart 3: Scenario Forecast
+    const forecastChart = new Chart(document.getElementById('forecastChart'), {
+      type: 'bar',
+      data: {
+        labels: ['保守情境', '基準情境', '樂觀情境'],
+        datasets: [{
+          label: '預測分數',
+          data: [37, 39.5, 42],
+          backgroundColor: ['#f97316', '#38bdf8', '#ef4444'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#cbd5e1' }, grid: { display: false } },
+          y: { min: 32, max: 45, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } }
+        }
+      }
+    });
+
+    const scenarios = {
+      base: {
+        title: '基準情境：39–40 分（紅燈）',
+        desc: 'AI 伺服器與半導體出口維持強勁，支撐工業生產與海關出口項保持高分；但高基期效應與部分非科技產業保守，預期分數維持在 39–40 分高檔震盪，連續第 12 個月亮出紅燈。'
+      },
+      bull: {
+        title: '樂觀情境：41–42 分（紅燈）',
+        desc: '若年底歐美消費旺季拉貨優於預期、台股維持高檔且資本設備進口持續放量，有機會推升分數突破 40 分來到 41–42 分。'
+      },
+      bear: {
+        title: '保守情境：36–37 分（黃紅燈）',
+        desc: '若全球需求轉弱、高基期導致外銷年增幅明顯收斂，或金融市場回檔拖累股價與貨幣項，分數可能小幅退回 36–37 分黃紅燈區間。'
+      }
+    };
+
+    function setScenario(key, btn) {
+      document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('scTitle').textContent = scenarios[key].title;
+      document.getElementById('scDesc').textContent = scenarios[key].desc;
+    }
+  </script>
+</body>
+</html>
