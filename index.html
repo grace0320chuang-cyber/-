@@ -26,6 +26,7 @@
       background: #FFFFFF;
       border: 1px solid var(--line);
       box-shadow: 0 2px 10px rgba(28,36,52,0.03);
+      break-inside: avoid;
     }
     input[type="range"] {
       accent-color: #1E3A5F;
@@ -41,24 +42,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 0.75rem;
     }
     body.slide-mode section.report-section {
       display: none;
-      width: min(1180px, 95vw);
-      height: min(664px, 86vh);
+      width: min(1180px, 96vw);
+      max-height: 84vh;
       overflow-y: auto;
       background: var(--bg-paper);
       border-radius: 14px;
-      padding: 1.8rem 2.4rem;
+      padding: 1.5rem 2rem;
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
     body.slide-mode section.report-section.active-slide {
       display: block;
     }
-    /* 確保非簡報模式下控制列完全隱藏 */
     #slideControls { display: none; }
     body.slide-mode #slideControls { display: flex; }
+
+    /* 列印 / PDF 樣式 */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1C2434 !important;
+      }
+      header, #slideControls, .slide-hide, nav {
+        display: none !important;
+      }
+      #deck-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      section.report-section {
+        display: block !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+      canvas {
+        max-height: 220px !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -85,7 +110,7 @@
   </header>
 
   <!-- 簡報模式控制列 -->
-  <div id="slideControls" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1C2434]/95 text-white px-5 py-2.5 rounded-full shadow-xl border border-white/15 items-center gap-4 text-sm">
+  <div id="slideControls" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#1C2434]/95 text-white px-5 py-2 rounded-full shadow-xl border border-white/15 items-center gap-4 text-sm">
     <button id="prevSlide" class="px-3 py-1 rounded bg-white/10 hover:bg-white/20">← 上一頁</button>
     <span id="slideCounter" class="font-mono text-xs tracking-wider">1 / 5</span>
     <button id="nextSlide" class="px-3 py-1 rounded bg-white/10 hover:bg-white/20">下一頁 →</button>
@@ -94,7 +119,7 @@
 
   <main id="deck-container" class="max-w-6xl mx-auto px-5 py-10 space-y-14">
 
-    <!-- 雜誌式主視覺（簡報模式會隱藏，直接從第1頁重點開始） -->
+    <!-- 雜誌式主視覺 -->
     <div class="slide-hide space-y-6">
       <div class="border-b-2 border-[#1C2434] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -103,7 +128,7 @@
         </div>
         <div class="text-sm text-[#5B6472] max-w-md leading-relaxed space-y-1">
           <p>以 2026 年 10 月最新公布數據為基準，結合互動走勢圖、9 項構成指標試算模擬、AI 與個人觀點對照、預期落差定量拆解，以及 11 月情境預測模型。</p>
-          <p class="text-[11px] text-[#5B6472]/80">註：部分市場預期共識與細項模擬權重為報告分析示意，資料基準截至 2026/12。</p>
+          <p class="text-[11px] text-[#5B6472]/80">註：資料基準為 2026 年 10 月公布值（截至 2026/12 整理，預測標的為 2026 年 11 月燈號）；市場預期共識與分項權重屬報告分析示意假設。</p>
         </div>
       </div>
 
@@ -112,17 +137,17 @@
         <div class="bg-white p-4">
           <div class="text-xs text-[#5B6472]">10 月綜合判斷分數</div>
           <div class="serif text-3xl font-bold text-[#B84A39] mt-1">40 分</div>
-          <div class="text-[11px] text-[#5B6472] mt-1">燈號：紅燈（38–45 分）</div>
+          <div class="text-[11px] text-[#5B6472] mt-1">紅燈（38–45 分）· 較 9 月 -1 分</div>
         </div>
         <div class="bg-white p-4">
-          <div class="text-xs text-[#5B6472]">高於預期落差（示意）</div>
+          <div class="text-xs text-[#5B6472]">高於預期落差（示意假設）</div>
           <div class="serif text-3xl font-bold text-[#1E3A5F] mt-1">+2 分</div>
-          <div class="text-[11px] text-[#5B6472] mt-1">假設市場共識約 38 分</div>
+          <div class="text-[11px] text-[#5B6472] mt-1">示意共識 38 分（非官方調查值）</div>
         </div>
         <div class="bg-white p-4">
           <div class="text-xs text-[#5B6472]">連續紅燈月數</div>
           <div class="serif text-3xl font-bold text-[#1C2434] mt-1">連續 11 個月</div>
-          <div class="text-[11px] text-[#5B6472] mt-1">2025/12 – 2026/10</div>
+          <div class="text-[11px] text-[#5B6472] mt-1">2025/12 – 2026/10（須核對最新公告）</div>
         </div>
         <div class="bg-white p-4">
           <div class="text-xs text-[#5B6472]">11 月燈號基準預測</div>
@@ -133,11 +158,11 @@
 
       <!-- 快速跳轉列 -->
       <nav class="flex flex-wrap gap-2 text-xs font-medium">
-        <a href="#sec-1" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">01 即時走勢 & 燈號模擬</a>
-        <a href="#sec-2" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">02 (1) AI vs (2) 自己看法</a>
-        <a href="#sec-3" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">03 (3) 市場預期落差拆解</a>
-        <a href="#sec-4" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">04 (4) 預測方法與邏輯</a>
-        <a href="#sec-5" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">05 (5) 11 月預測互動模擬</a>
+        <a href="#sec-1" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">即時走勢 &amp; 燈號模擬</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">(1) AI vs (2) 自己看法</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">(3) 市場預期落差拆解</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">(4) 預測方法與邏輯</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded border border-[#E4DFD5] bg-white hover:border-[#1E3A5F]">(5) 11 月預測互動模擬</a>
       </nav>
     </div>
 
@@ -145,14 +170,13 @@
     <section id="sec-1" class="report-section space-y-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E4DFD5] pb-3 gap-2">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">01 · Real-Time Indicator</span>
+          <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">Real-Time Indicator</span>
           <h2 class="serif text-2xl font-bold mt-0.5">景氣分數走勢切換與「9 大指標燈號」模擬器</h2>
         </div>
         <span class="text-xs text-[#5B6472]">切換綜合分數 / 領先指標，並調整各構成項目</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 左側走勢圖 -->
         <div class="lg:col-span-7 card rounded-lg p-5 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex gap-1.5 bg-[#F4F1EA] p-1 rounded">
@@ -166,11 +190,10 @@
           </div>
           <div class="flex-1 min-h-[250px]"><canvas id="signalTrendChart"></canvas></div>
           <p id="trendNote" class="mt-3 text-xs text-[#5B6472] bg-[#FBF9F5] p-2.5 rounded border border-[#E4DFD5]">
-            2026/10 綜合判斷分數為 <strong class="text-[#B84A39]">40 分（紅燈）</strong>，連續第 11 個月位於 38–45 分熱絡區間；主要動能來自 AI 伺服器與半導體出口。
+            2026/10 綜合判斷分數為 <strong class="text-[#B84A39]">40 分（紅燈）</strong>，較 9 月（41 分）月減 1 分，仍為連續第 11 個月位於 38–45 分熱絡區間；主要動能來自 AI 伺服器與半導體出口。
           </p>
         </div>
 
-        <!-- 右側9大指標試算模擬 -->
         <div class="lg:col-span-5 card rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -185,7 +208,7 @@
           </div>
           <div class="mt-4 pt-3 border-t border-[#E4DFD5] flex items-center justify-between">
             <div>
-              <div class="text-[11px] text-[#5B6472]">模擬總分（滿分 45）</div>
+              <div class="text-[11px] text-[#5B6472]">模擬總分（區間 9–45）</div>
               <div id="simTotalScore" class="serif text-2xl font-bold text-[#B84A39]">40 分</div>
             </div>
             <div class="text-right">
@@ -200,7 +223,7 @@
     <!-- Section 2: (1) AI 的看法 vs (2) 自己的看法 -->
     <section id="sec-2" class="report-section space-y-5">
       <div class="border-b border-[#E4DFD5] pb-3">
-        <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">02 · Perspectives</span>
+        <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">Perspectives</span>
         <h2 class="serif text-2xl font-bold mt-0.5">(1) AI 的看法 vs (2) 自己的看法</h2>
       </div>
 
@@ -240,26 +263,26 @@
     <!-- Section 3: (3) 市場預期落差拆解 -->
     <section id="sec-3" class="report-section space-y-5">
       <div class="border-b border-[#E4DFD5] pb-3">
-        <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">03 · Expectation Gap</span>
+        <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">Expectation Gap</span>
         <h2 class="serif text-2xl font-bold mt-0.5">(3) 當期公布值與市場預期落差拆解</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 card rounded-lg p-5 flex flex-col">
-          <h3 class="font-bold text-sm mb-3">10 月實際公布 vs. 市場原先預期（示意）</h3>
+          <h3 class="font-bold text-sm mb-3">10 月實際公布 vs. 市場原先預期（示意假設）</h3>
           <div class="flex-1 min-h-[240px]"><canvas id="gapChart"></canvas></div>
         </div>
 
         <div class="lg:col-span-6 card rounded-lg p-6 space-y-4">
           <div class="flex items-center gap-3 border-b border-[#E4DFD5] pb-3">
             <div class="serif text-3xl font-bold text-[#B84A39]">+2 分</div>
-            <div class="text-xs text-[#5B6472]">實際公布 <strong>40 分（紅燈）</strong>，優於報告假設之市場保守共識 <strong>38 分（紅燈邊緣）</strong>。</div>
+            <div class="text-xs text-[#5B6472]">實際公布 <strong>40 分（紅燈，較 9 月月減 1 分）</strong>，高於報告之<strong>示意假設共識 38 分</strong>（非官方調查值）。</div>
           </div>
           <div class="space-y-3 text-sm text-[#1C2434] leading-relaxed">
-            <p><strong>為什麼市場原本偏保守？</strong><br>
-            外界普遍預期 2025 年底起的高基期效應會在第四季壓抑年增率，加上全球消費性電子與傳產需求復甦緩慢，推測分數可能貼近 38 分邊緣。</p>
-            <p><strong>為什麼實際結果優於預期？</strong><br>
-            年底歐美假期備貨潮搭配 AI 伺服器出貨超乎預期，推升<strong>海關出口值、工業生產指數</strong>與<strong>資本設備進口</strong>表現，直接抵銷了部分內需與傳統產業放緩的拖累。</p>
+            <p><strong>為什麼市場原本偏保守？（示意背景）</strong><br>
+            外界普遍預期 2025 年底起的高基期效應會在第四季壓抑年增率，加上全球消費性電子與傳產需求復甦緩慢，因此報告假設保守共識貼近 38 分邊緣。</p>
+            <p><strong>為什麼月減 1 分卻仍高於預期？</strong><br>
+            10 月較 9 月（41 → 40）已出現高基期回吐與結構雜音（例如製造業營業氣候測驗點轉綠燈等傳統面訊號偏弱），但 AI 伺服器出貨、<strong>海關出口值</strong>與<strong>機械及電機設備進口值</strong>仍撐住總分，守在紅燈區間。</p>
           </div>
         </div>
       </div>
@@ -268,37 +291,42 @@
     <!-- Section 4: (4) 預測方法與邏輯 -->
     <section id="sec-4" class="report-section space-y-5">
       <div class="border-b border-[#E4DFD5] pb-3">
-        <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">04 · Forecasting Methodology</span>
+        <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">Forecasting Methodology</span>
         <h2 class="serif text-2xl font-bold mt-0.5">(4) 預測方法與邏輯推理過程</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="card rounded-lg p-5 space-y-2.5">
           <div class="text-xs font-bold tracking-widest text-[#B84A39]">STEP 01</div>
-          <h3 class="serif text-lg font-bold">拆解 9 大構成項目</h3>
-          <p class="text-sm text-[#5B6472] leading-relaxed">
-            不直接盲猜總分，而是把景氣對策信號拆回 <strong>貨幣總計數、股價指數、工業生產、海關出口、機械進口、批發零售餐飲</strong> 等 9 項指標，以 10 月當期分數作為起點基準。
+          <h3 class="serif text-lg font-bold">拆解 9 大構成項目全稱</h3>
+          <p class="text-xs text-[#5B6472] leading-relaxed">
+            以 10 月當期分數作為起點，完整納入 9 項構成指標：<strong>貨幣總計數 M1B、股價指數、工業生產指數、非農業部門就業人數、海關出口值、機械及電機設備進口值、製造業銷售量指數、批發零售及餐飲營業額、製造業營業氣候測驗點</strong>。
           </p>
         </div>
         <div class="card rounded-lg p-5 space-y-2.5">
           <div class="text-xs font-bold tracking-widest text-[#1E3A5F]">STEP 02</div>
-          <h3 class="serif text-lg font-bold">領先指標動態修正</h3>
-          <p class="text-sm text-[#5B6472] leading-relaxed">
-            觀察較早公布的 <strong>外銷訂單年增率、台股加權指數月均價、製造業營業氣候測驗點</strong> 作為領先訊號，逐項判斷 11 月分項「升 1 分／持平／降 1 分」的方向。
+          <h3 class="serif text-lg font-bold">領先訊號與即時推估（Nowcasting）</h3>
+          <p class="text-xs text-[#5B6472] leading-relaxed">
+            區分指標角色：先看較早公布的領先訊號（如<strong>外銷訂單年增率</strong>，注意其<strong>非</strong> 9 項燈號構成項目之一），再結合當月已可知的構成項目（如<strong>台股加權指數月均價、製造業營業氣候測驗點</strong>，後者具領先與構成雙重角色）做 Nowcasting，逐項判斷 11 月分項升降方向。
           </p>
         </div>
         <div class="card rounded-lg p-5 space-y-2.5">
           <div class="text-xs font-bold tracking-widest text-[#1C2434]">STEP 03</div>
           <h3 class="serif text-lg font-bold">多情境區間預測</h3>
-          <p class="text-sm text-[#5B6472] leading-relaxed">
+          <p class="text-xs text-[#5B6472] leading-relaxed">
             考量高基期波動與國際政經變數，建立 <strong>基準、樂觀、保守</strong> 三種情境區間，取代單一點估計，清楚交代模型假設與邊界風險。
           </p>
         </div>
       </div>
 
-      <div class="card rounded-lg p-4 bg-[#FBF9F5] border-l-4 border-l-[#1E3A5F] text-sm text-[#1C2434]">
-        <strong>核心推論公式：</strong>
-        <span class="font-mono text-xs md:text-sm ml-2">預測總分<sub>t+1</sub> = 當期總分<sub>t</sub> + Σ (領先指標動能修正<sub>i</sub> − 高基期衰減因子<sub>i</sub>)</span>
+      <div class="card rounded-lg p-4 bg-[#FBF9F5] border-l-4 border-l-[#1E3A5F] text-sm text-[#1C2434] space-y-1.5">
+        <div>
+          <strong>核心推論公式：</strong>
+          <span class="font-mono text-xs md:text-sm ml-2">預測總分<sub>t+1</sub> = 當期總分<sub>t</sub> + Σ (領先訊號動能修正<sub>i</sub> − 高基期衰減因子<sub>i</sub>)</span>
+        </div>
+        <div class="text-xs text-[#5B6472]">
+          邊界限制：各分項修正後區間限制於 <strong>1–5 分整數</strong>，總分介於 <strong>9–45 分</strong>（燈號對應：紅燈 38–45、黃紅燈 32–37、綠燈 23–31、黃藍燈 17–22、藍燈 9–16）。
+        </div>
       </div>
     </section>
 
@@ -306,7 +334,7 @@
     <section id="sec-5" class="report-section space-y-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E4DFD5] pb-3 gap-2">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">05 · Forecast & Scenarios</span>
+          <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">Forecast &amp; Scenarios</span>
           <h2 class="serif text-2xl font-bold mt-0.5">(5) 2026 年 11 月景氣燈號預測結果</h2>
         </div>
         <div class="flex gap-1.5 bg-[#F4F1EA] p-1 rounded">
@@ -318,7 +346,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 card rounded-lg p-5 flex flex-col">
-          <h3 class="font-bold text-sm mb-3">三種情境預測分數對照（點擊右上按鈕高亮）</h3>
+          <h3 class="font-bold text-sm mb-3">三種情境預測分數對照（點擊右上按鈕高亮，示意假設）</h3>
           <div class="flex-1 min-h-[240px]"><canvas id="forecastChart"></canvas></div>
         </div>
 
@@ -329,17 +357,17 @@
                 <div class="text-xs text-[#5B6472]" id="scLabel">最可能發生情境</div>
                 <h3 id="scTitle" class="serif text-2xl font-bold text-[#1E3A5F] mt-0.5">基準預測：39 分（紅燈）</h3>
               </div>
-              <span id="scBadge" class="px-3 py-1 rounded text-xs font-bold bg-[#B84A39] text-white">連 12 紅</span>
+              <span id="scBadge" class="px-3 py-1 rounded text-xs font-bold bg-[#B84A39] text-white">連 12 紅（示意）</span>
             </div>
             <p id="scDesc" class="text-sm text-[#1C2434] leading-relaxed">
-              依循 9 項指標拆解邏輯，AI 伺服器與半導體外銷訂單維持強勢，海關出口與工業生產項仍可穩守高分；但受到去年高基期與非科技傳產保守影響，預測總分將從 40 分小幅收斂至 <strong>39 分</strong>，驚險續亮紅燈。
+              延續 10 月月減 1 分（41 → 40）與製造業營業氣候測驗點轉綠燈等傳產偏弱訊號，搭配 AI 伺服器與半導體外銷訂單支撐，基準情境預測總分為 <strong>39 分</strong>（紅燈邊緣）。若傳產與基期壓力擴大，則可能跌入 36–37 分黃紅燈區間。
             </p>
           </div>
           <div class="bg-[#FBF9F5] p-3.5 rounded border border-[#E4DFD5] text-xs text-[#5B6472] space-y-1">
             <div class="font-bold text-[#1C2434]">後續驗證關鍵觀察指標：</div>
-            <div>• 經濟部外銷訂單年增幅是否維持雙位數成長</div>
-            <div>• 台股月均價與成交動能是否維持高檔區間</div>
-            <div>• 年底零售、餐飲業營業額與內需消費轉化率</div>
+            <div>• 經濟部外銷訂單年增幅是否維持雙位數成長（領先訊號，非構成項目）</div>
+            <div>• 製造業營業氣候測驗點是否止跌回升、台股月均價是否守穩高檔</div>
+            <div>• 批發零售及餐飲營業額與內需消費轉化率</div>
           </div>
         </div>
       </div>
@@ -396,8 +424,8 @@
     // === Section 1: 走勢圖切換 ===
     const trendData = {
       months: ['2026/04', '2026/05', '2026/06', '2026/07', '2026/08', '2026/09', '2026/10'],
-      score: [38, 39, 39, 40, 41, 40, 40],
-      leading: [101.2, 101.8, 102.3, 102.9, 103.4, 103.1, 103.6]
+      score: [38, 39, 39, 40, 41, 41, 40],
+      leading: [101.2, 101.8, 102.3, 102.9, 103.4, 103.8, 103.6]
     };
 
     let currentMode = 'score';
@@ -460,7 +488,7 @@
         trendChart.options.scales.y.min = 30;
         trendChart.options.scales.y.max = 45;
         document.getElementById('trendNote').innerHTML =
-          '2026/10 綜合判斷分數為 <strong class="text-[#B84A39]">40 分（紅燈）</strong>，連續第 11 個月位於 38–45 分熱絡區間；主要動能來自 AI 伺服器與半導體出口。';
+          '2026/10 綜合判斷分數為 <strong class="text-[#B84A39]">40 分（紅燈）</strong>，較 9 月（41 分）月減 1 分，仍為連續第 11 個月位於 38–45 分熱絡區間；主要動能來自 AI 伺服器與半導體出口。';
       } else {
         trendChart.data.datasets[0].label = '領先指標不含趨勢指數';
         trendChart.data.datasets[0].data = trendData.leading;
@@ -472,7 +500,7 @@
         trendChart.options.scales.y.min = 100;
         trendChart.options.scales.y.max = 105;
         document.getElementById('trendNote').innerHTML =
-          '2026/10 領先指標不含趨勢指數緩步攀升至 <strong class="text-[#1E3A5F]">103.6</strong>，顯示短期內景氣動能尚未反轉，但增速已較上半年趨緩。';
+          '2026/10 領先指標不含趨勢指數為 <strong class="text-[#1E3A5F]">103.6</strong>，顯示短期動能尚未反轉，但增速已較高點趨緩。';
       }
       trendChart.update();
     }
@@ -491,7 +519,7 @@
     document.getElementById('toggleRedLine').addEventListener('change', refreshTrend);
     document.getElementById('toggleYrLine').addEventListener('change', refreshTrend);
 
-    // === Section 1 右側：9 大指標試算滑桿（修正 base 加總精準等於 40） ===
+    // === Section 1 右側：9 大指標試算滑桿（base 總和 40） ===
     const indicators = [
       { id: 'm1b', name: '貨幣總計數 M1B', base: 4, bull: 5, bear: 3 },
       { id: 'stock', name: '股價指數', base: 5, bull: 5, bear: 4 },
@@ -502,7 +530,7 @@
       { id: 'mfg', name: '製造業銷售量指數', base: 5, bull: 5, bear: 4 },
       { id: 'sales', name: '批發零售及餐飲營業額', base: 4, bull: 4, bear: 4 },
       { id: 'sent', name: '製造業營業氣候測驗點', base: 4, bull: 4, bear: 3 }
-    ]; // 4+5+5+3+5+5+5+4+4 = 40
+    ];
 
     const sliderWrap = document.getElementById('indicatorSliders');
     indicators.forEach(item => {
@@ -558,14 +586,13 @@
         calcSimScore();
       });
     });
-    // 初始化時執行一次確保同步
     calcSimScore();
 
     // === Section 3: 預期落差圖 ===
     new Chart(document.getElementById('gapChart'), {
       type: 'bar',
       data: {
-        labels: ['市場原先預期', '10 月實際公布', '預期差 (Surprise)'],
+        labels: ['示意共識預期', '10 月實際公布', '預期差 (示意)'],
         datasets: [{
           label: '景氣分數',
           data: [38, 40, 2],
@@ -584,15 +611,15 @@
       }
     });
 
-    // === Section 5: 情境預測圖（含按鈕連動高亮） ===
+    // === Section 5: 情境預測圖 ===
     const scenarios = {
       base: {
         idx: 1,
         label: '最可能發生情境',
         title: '基準預測：39 分（紅燈）',
-        badge: '連 12 紅',
+        badge: '連 12 紅（示意）',
         badgeColor: 'bg-[#B84A39]',
-        desc: '依循 9 項指標拆解邏輯，AI 伺服器與半導體外銷訂單維持強勢，海關出口與工業生產項仍可穩守高分；但受到去年高基期與非科技傳產保守影響，預測總分將從 40 分小幅收斂至 <strong>39 分</strong>，驚險續亮紅燈。'
+        desc: '延續 10 月月減 1 分（41 → 40）與製造業營業氣候測驗點轉綠燈等傳產偏弱訊號，搭配 AI 伺服器與半導體外銷訂單支撐，基準情境預測總分為 <strong>39 分</strong>（紅燈邊緣）。'
       },
       bull: {
         idx: 2,
@@ -600,7 +627,7 @@
         title: '樂觀預測：41–42 分（紅燈）',
         badge: '高檔創高',
         badgeColor: 'bg-[#9C3B2C]',
-        desc: '若歐美年底消費旺季拉貨超乎預期、資本設備進口與批發零售同步加速，且台股維持強勢資金行情，有機會推升分數來到 <strong>41–42 分</strong>。'
+        desc: '若歐美年底消費旺季拉貨超乎預期、機械及電機設備進口與批發零售同步加速，且台股維持強勢資金行情，有機會推升分數來到 <strong>41–42 分</strong>。'
       },
       bear: {
         idx: 0,
@@ -652,7 +679,6 @@
       b.className = `px-3 py-1 rounded text-xs font-bold text-white ${sc.badgeColor}`;
       document.getElementById('scDesc').innerHTML = sc.desc;
 
-      // 連動高亮對應長條圖柱子
       forecastChart.data.datasets[0].backgroundColor = baseColors.map((c, i) => i === sc.idx ? c : dimColors[i]);
       forecastChart.data.datasets[0].borderWidth = baseColors.map((_, i) => i === sc.idx ? 3 : 1);
       forecastChart.update();
